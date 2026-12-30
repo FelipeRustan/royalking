@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Royal Wind — Banquete do Rei Sapão</title>
+  <link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5949665461242549" crossorigin="anonymous"></script></head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="shell">
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a class="site-brand" href="/">♛ <span>ROYAL WIND</span></a>
+      <div class="nav-actions"><span id="accountName"></span><button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Abrir menu">☰ <span>Menu</span></button></div>
+      <div id="siteMenu" class="site-menu" hidden>
+        <a href="/">Início</a><a href="https://jogos.mastermovel.com.br/">Todos os jogos</a>
+        <div id="accountUser" hidden><button id="profileButton" type="button">Ver perfil</button><button id="logoutButton" type="button">Sair da conta</button></div>
+        <button id="menuDeleteAccount" type="button" class="menu-danger">Excluir conta</button>
+        <a href="/sobre.html">Sobre nós</a>
+        <a href="/termos.html">Termos de uso</a>
+        <a href="/privacidade.html">Política de privacidade</a>
+        <a href="mailto:solucoes@mastermovel.com.br">Contato</a>
+      </div>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">QUEEN RÃ · BANQUETE REAL</p>
+      <h1>Royal Wind</h1>
+      <p>Chegue perto da receita para ganhar bronze, acerte para ganhar prata e complete também o código Morse para conquistar ouro.</p>
+      <div class="round"><span id="roundNumber">Rodada 1</span><strong id="timer">03:00:00</strong></div>
+    </header>
+
+    <section class="game-grid">
+      <article class="card recipe-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">SEU PRATO · 10 INGREDIENTES</p>
+            <h2>Monte o banquete · 10 ingredientes</h2>
+          </div>
+          <span class="total" id="total">100%</span>
+        </div>
+        <div id="ingredients"></div>
+        <div class="warning" id="warning"><strong>Como jogar:</strong> 1. Distribua 100% entre os 10 ingredientes; os sete primeiros devem ter ao menos 1%, e leite, mel e pimenta no máximo 5% cada. 2. Envie seu único palpite da rodada: 80% a menos de 100% vale bronze; um acerto exato vale prata. 3. Para trocar a prata por ouro, clique em Comer prato e acerte toda a mensagem Morse antes de a rodada terminar. Você pode tentar o Morse novamente.</div>
+        <button id="submit" type="button">Enviar palpite</button>
+        <p id="status" role="status"></p>
+        <section class="morse-panel" id="morsePanel" aria-live="polite">
+          <div class="morse-head">
+            <div>
+              <p class="eyebrow">MENSAGEM SECRETA</p>
+              <h3>Faça Morse com o gás</h3>
+            </div>
+            <span id="gasPercent">0%</span>
+          </div>
+          <div class="gas-track"><div id="gasFill"></div></div>
+          <p id="gasFormula" class="gas-note"></p>
+          <button id="eat" type="button">Comer prato</button>
+          <p id="morseHint">Após acertar, clique em Comer prato. Para dizer EU TE AMO, faça: E • &nbsp; U ••— &nbsp; T — &nbsp; E • &nbsp; A •— &nbsp; M —— &nbsp; O ———. Toque por menos de 220 ms para ponto; mantenha por 220 ms ou mais para traço. Use Limpar sinais para recomeçar.</p>
+          <button id="morseButton" type="button" disabled>Pressione e mantenha para emitir • / —</button>
+          <div id="morseSequence" aria-label="Sequência Morse registrada"></div>
+          <button id="clearMorse" type="button" disabled>Limpar sinais</button>
+          <div class="fart-zone" id="fartZone" aria-label="Animação dos gases">
+            <span class="fart-cloud">💨</span>
+            <span class="fart-cloud">💨</span>
+            <span class="fart-cloud">💨</span>
+          </div>
+        </section>
+      </article>
+
+      <article class="card king-card" id="kingCard">
+        <p class="eyebrow">REI SAPÃO</p>
+        <div class="king" id="king" aria-label="Rei Sapão esperando o prato">
+          <div class="crown">♛</div>
+          <div class="frog">🐸</div>
+          <div class="plate">🍽️</div>
+          <div class="explosion" id="explosion">💥</div>
+        </div>
+        <h2 id="kingTitle">O rei aguarda</h2>
+        <p id="kingMessage">Escolha os dez ingredientes. O prato deve somar 100%; descubra a combinação secreta.</p>
+      </article>
+
+      <article class="card ranking-card" id="rankingDashboard">
+        <p class="eyebrow">PLACAR DA RODADA</p>
+        <h2>Vencedores da rodada</h2>
+        <p>🥇 Ouro: receita exata e Morse correto. 🥈 Prata: receita exata. 🥉 Bronze: palpite de 80% a menos de 100%. Dentro de cada medalha, a maior precisão vem primeiro; em caso de empate, vale quem alcançou o resultado primeiro. Na prata, conta a melhor precisão do Morse; no bronze, a precisão do palpite.</p>
+        <div class="dashboard-stats">
+          <div><span id="attemptCount">0</span><small>tentativas</small></div>
+          <div><span id="exactCount">0</span><small>acertos exatos</small></div>
+          <div><span id="bestAccuracy">—</span><small>melhor precisão</small></div>
+        </div>
+        <ol id="ranking"></ol>
+      </article>
+    </section>
+    <footer class="site-footer"><a href="/sobre.html">Sobre nós</a><a href="/termos.html">Termos de uso</a><a href="/privacidade.html">Privacidade</a></footer>
+  </main>
+  <section class="auth-screen" id="authScreen">
+    <form class="auth-card" id="authForm">
+      <p class="eyebrow">ROYAL WIND · CONTA</p>
+      <h2 id="authTitle">Crie sua conta</h2>
+      <p id="authDescription">Cadastre-se para participar do banquete e entrar no ranking.</p>
+      <label>Nome<input id="authName" name="name" maxlength="64" autocomplete="username" placeholder="@seu_nome" required></label>
+      <label>Senha<input id="authPassword" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required></label>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button type="submit" id="authSubmit">Criar conta</button>
+      <button type="button" id="authToggle" class="auth-secondary">Já tenho conta · entrar</button>
+      <div class="auth-links"><a href="/sobre.html">Sobre nós</a><a href="/termos.html">Termos de uso</a><a href="/privacidade.html">Privacidade</a></div>
+    </form>
+  </section>
+  <section class="profile-screen hidden" id="profileScreen">
+    <article class="profile-card">
+      <button id="closeProfile" type="button" class="profile-close" aria-label="Fechar perfil">×</button>
+      <div class="profile-avatar" id="profileAvatar">R</div>
+      <p class="eyebrow">PERFIL DO JOGADOR</p>
+      <h2 id="profileName">@jogador</h2>
+      <p id="profileSince">Veja os resultados gerais da rodada atual.</p>
+      <div class="profile-stats">
+        <div><strong id="profileAttempts">0</strong><span>tentativas na rodada</span></div>
+        <div><strong id="profileExact">0</strong><span>acertos na rodada</span></div>
+        <div><strong id="profileBest">—</strong><span>melhor precisão da rodada</span></div>
+      </div>
+      <div class="profile-actions">
+        <button id="profileLogout" type="button">Sair da conta</button>
+        <button id="deleteAccountButton" type="button" class="danger-button">Excluir conta</button>
+      </div>
+    </article>
+  </section>
+  <script src="/app.js"></script>
+</body>
+</html>
