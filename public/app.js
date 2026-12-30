@@ -1,6 +1,5 @@
 const ingredients=['BEANS','EGGS','CABBAGE','ONION','RICE','CHICKEN','CARROT','MILK','HONEY','CHILI'];
 const labels={BEANS:'Feijão',EGGS:'Ovos',CABBAGE:'Repolho',ONION:'Cebola',RICE:'Arroz',CHICKEN:'Frango',CARROT:'Cenoura',MILK:'Leite',HONEY:'Mel',CHILI:'Pimenta'};
-const eliminatory=new Set(['MILK','HONEY','CHILI']);
 const gasWeights={BEANS:1.30,EGGS:.90,CABBAGE:1.10,ONION:1.60,RICE:.70,CHICKEN:.80,CARROT:.60,MILK:1.80,HONEY:1.40,CHILI:2.20};
 const container=document.querySelector('#ingredients');
 const values=[20,15,15,15,10,10,10,0,0,5];
@@ -23,7 +22,7 @@ ingredients.forEach((name,index)=>{
  const row=document.createElement('div');row.className='ingredient';
  row.innerHTML=`<label for="${name}">${labels[name]}</label><input id="${name}" type="range" min="0" max="100" value="${values[index]}"><output>${values[index]}%</output>`;
  container.append(row);const input=row.querySelector('input'),output=row.querySelector('output');
- input.addEventListener('input',()=>{values[index]=Number(input.value);output.textContent=`${input.value}%`;if(eliminatory.has(name)&&values[index]>5){row.classList.add('danger')}else{row.classList.remove('danger')}updateTotal();});
+ input.addEventListener('input',()=>{values[index]=Number(input.value);output.textContent=`${input.value}%`;updateTotal();});
  controls.push(input);
 });
 
@@ -133,7 +132,7 @@ document.querySelector('#submit').addEventListener('click',async()=>{
   const result=await response.json();if(!response.ok)throw Error(result.error);
   status.textContent=`${result.message} Pontuação: ${result.accuracy.toFixed(1)}%.`;
   const card=document.querySelector('#kingCard');
-  if(result.explosion){card.classList.remove('exploding');void card.offsetWidth;card.classList.add('exploding');document.querySelector('#kingTitle').textContent='BANQUETE EM CHAMAS';document.querySelector('#kingMessage').textContent='Comida demais ou leite na receita fez o banquete explodir. O rei Sapão está vivo apenas nesta história.'}
+  if(result.explosion){card.classList.remove('exploding');void card.offsetWidth;card.classList.add('exploding');document.querySelector('#kingTitle').textContent='BANQUETE EM CHAMAS';document.querySelector('#kingMessage').textContent='Uma combinação de ingredientes fez o banquete explodir. O rei Sapão está vivo apenas nesta história.'}
   else if(result.accuracy===100){document.querySelector('#kingTitle').textContent='MEDALHA DE PRATA';document.querySelector('#kingMessage').textContent='Acerto exato! Clique em Comer prato e complete o código Morse para ganhar ouro.'}
   else{document.querySelector('#kingTitle').textContent='O rei reagiu';document.querySelector('#kingMessage').textContent='Ajuste os ingredientes e tente uma nova estratégia na próxima rodada.'}
   await loadRound();
