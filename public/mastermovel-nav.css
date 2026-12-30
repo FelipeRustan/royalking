@@ -1,0 +1,17 @@
+/* Identidade de navegação MasterMóvel: ícones sempre acompanhados de texto. */
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a[href*="jogos.mastermovel.com.br/"] { display:inline-flex; align-items:center; gap:.55em; }
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a[href="https://jogos.mastermovel.com.br/"]::before { content:""; display:inline-block; width:30px; height:30px; flex:none; background:url('/mastermovel-jogos.svg') center/contain no-repeat; }
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a[href*="sobre"]::before { content:"ⓘ"; }
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a[href*="termos"]::before { content:"▤"; }
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a[href*="privacidade"]::before { content:"◆"; }
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a[href^="mailto:"]::before { content:"✉"; }
+:is(.account-nav,.site-menu,.site-links) a[href*="ranking"]::before { content:"★"; }
+:is(.account-nav,.site-menu,.site-links) a[href*="perfil"]::before { content:"●"; }
+:is(.account-nav,.site-menu,.site-links) a[href*="login"]::before { content:"➜"; }
+:is(.account-nav,.site-menu,.site-links) a[href*="register"]::before { content:"✚"; }
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a::before { flex:none; font-weight:700; text-decoration:none; }
+:is(.account-nav,.site-menu,.site-links,.mm-links,.auth-links,.site-footer) a:focus-visible { outline:2px solid #ffd76d; outline-offset:3px; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.account-nav,.site-menu,.site-links,.mm-links) a[href="https://jogos.mastermovel.com.br/"]::before { animation: mm-pulse 3s ease-in-out infinite; }
+}
+@keyframes mm-pulse { 50% { transform: scale(1.1) rotate(-4deg); } }
