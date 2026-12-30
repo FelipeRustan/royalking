@@ -143,7 +143,10 @@ document.querySelector('#submit').addEventListener('click',async()=>{
 async function auth(action){
  const name=document.querySelector('#authName').value.trim();
  const password=document.querySelector('#authPassword').value;
- const response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,password})});
+ const confirmPassword=document.querySelector('#confirmPassword').value;
+ if(action==='register' && password!==confirmPassword)throw Error('As senhas não coincidem. Confira e tente novamente.');
+ const payload=action==='register'?{name,password,confirmPassword}:{name,password};
+ const response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  const result=await response.json();
  if(!response.ok)throw Error(result.error);
  currentUser=result.name;
@@ -186,11 +189,17 @@ document.querySelector('#authToggle').addEventListener('click',()=>{
  document.querySelector('#authSubmit').textContent=authMode==='register'?'Criar conta':'Entrar';
  document.querySelector('#authToggle').textContent=authMode==='register'?'Já tenho conta · entrar':'Ainda não tenho conta · cadastrar';
  document.querySelector('#authPassword').autocomplete=authMode==='register'?'new-password':'current-password';
+ const confirm=document.querySelector('#confirmPassword');
+ document.querySelector('#confirmPasswordLabel').hidden=authMode!=='register';
+ confirm.required=authMode==='register';confirm.value='';
+ document.querySelector('#authError').textContent='';
 });
 
 document.querySelector('#authForm').addEventListener('submit',event=>{
  event.preventDefault();
- auth(authMode).catch(error=>{document.querySelector('#authError').textContent=error.message});
+ const button=document.querySelector('#authSubmit');button.disabled=true;
+ document.querySelector('#authError').textContent='';
+ auth(authMode).catch(error=>{document.querySelector('#authError').textContent=error.message}).finally(()=>{button.disabled=false});
 });
 
 document.querySelector('#logoutButton').addEventListener('click',async()=>{await fetch('/api/logout',{method:'POST'});currentUser=null;document.querySelector('#profileScreen').classList.add('hidden');updateAccount();document.querySelector('#authPassword').value=''});

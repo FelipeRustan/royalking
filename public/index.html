@@ -98,6 +98,7 @@
       <p id="authDescription">Cadastre-se para participar do banquete e entrar no ranking.</p>
       <label>Nome<input id="authName" name="name" maxlength="64" autocomplete="username" placeholder="@seu_nome" required></label>
       <label>Senha<input id="authPassword" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required></label>
+      <label id="confirmPasswordLabel">Confirme a senha<input id="confirmPassword" name="confirmPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Digite a senha novamente" required></label>
       <p class="auth-error" id="authError" role="alert"></p>
       <button type="submit" id="authSubmit">Criar conta</button>
       <button type="button" id="authToggle" class="auth-secondary">Já tenho conta · entrar</button>
@@ -122,6 +123,6 @@
       </div>
     </article>
   </section>
-  <script src="/app.js"></script>
+  <script src="/app.js?v=20261230-cadastro"></script>
 </body>
 </html>

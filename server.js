@@ -192,6 +192,7 @@ const server = http.createServer(async (request, response) => {
       const password = String(data.password || '');
       if (!/^[a-zA-Z0-9_.-]{1,64}$/.test(name)) throw new Error('Nome inválido.');
       if (password.length < 6) throw new Error('A senha deve ter pelo menos 6 caracteres.');
+      if (typeof data.confirmPassword !== 'string' || password !== data.confirmPassword) throw new Error('As senhas não coincidem.');
       if (store ? await store.getUser(name) : users.has(name.toLowerCase())) throw new Error('Este nome já está cadastrado.');
       const hash = passwordHash(password);
       if (store) await store.createUser(name, hash);
